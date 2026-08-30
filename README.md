@@ -1,3 +1,5 @@
+
+
 # Typelink
 
 Type-safe autocomplete for all your paths!
@@ -27,7 +29,7 @@ Automatically discover all your routes, and generate a type definition file that
 Using our `Dynamic` helper, you can create fully type-safe dynamic routes. Supports arbitrarily complex routes.
 
 ```tsx
-<Link href={dyn('/users/[id]', { id: '1' })} /> // ✅
+<Link href={dyn('/users/[id]', { id: { id: '1' })} /> // ✅
 <Link href={dyn('/users/[id]', {})} /> // ❌ Type Error
 <Link href={dyn('/users/[id]', { notId: '1' })} /> // ❌ Type Error
 <Link
@@ -176,7 +178,7 @@ Doing this will generate a union of all the routes defined in the object. You ca
 
 #### OptionalHash (advanced)
 
-More an internal util than anything alse, but might be useful when customizing the library beyond defaults. This utility allows you to make a optional `#{content}` segment behind any string in a type-safe manner. Your paths are processed through this utility before given to you when using `Href`.
+More an internal util than anything else, but might be useful when customizing the library beyond defaults. This utility allows you to make a optional `#{content}` segment behind any string in a type-safe manner. Your paths are processed through this utility before given to you when using `Href`.
 
 ## Quick Start
 
